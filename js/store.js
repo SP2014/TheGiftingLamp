@@ -17,20 +17,41 @@ function productCard(p){
     <div class="product-info"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||'Thoughtfully made, just for you.')}</p><div class="product-meta"><span>${p.price?escapeHtml(p.price):'Made with love'}</span>${p.featured?'<span class="price">✦ LOVED</span>':''}</div></div>
   </article>`
 }
-function render(){const cg=$('#collection-grid');if(cg)cg.innerHTML=CATEGORIES.map(collectionCard).join('');const featured=products.filter(p=>p.featured||p.category==='Best Sellers');$('#featured-grid').innerHTML=featured.length?featured.map(productCard).join(''):'<div class="empty-state">Our favourite finds are being wrapped up. Check back soon! ✿</div>';const filters=$('#filters');filters.innerHTML='<button class="filter active" data-filter="All">Everything</button>'+CATEGORIES.map(c=>`<button class="filter" data-filter="${c}">${c}</button>`).join('');renderAll('All');filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAll(b.dataset.filter)});cg.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(a){e.preventDefault();document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===a.dataset.jump));renderAll(a.dataset.jump);location.hash='all-products'}})}
+function render(){const cg=$('#collection-grid');if(cg)cg.innerHTML=CATEGORIES.map(collectionCard).join('');const featured=products.filter(p=>p.featured||p.category==='Best Sellers');$('#featured-grid').innerHTML=featured.length?featured.map(productCard).join(''):'<div class="empty-state">Our favourite finds are being wrapped up. Check back soon! ✿</div>';const filters=$('#filters');filters.innerHTML='<button class="filter active" data-filter="All">Everything</button>'+CATEGORIES.map(c=>`<button class="filter" data-filter="${c}">${c}</button>`).join('');renderAll('All');filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAll(b.dataset.filter)});// Collection cards are handled by the delegated document listener below.}
 function renderAll(filter){
+  const grid=$('#all-grid');
   if(filter==='All'){
+    grid.classList.add('all-products-categorized');
     const sections=CATEGORIES.map(category=>{const list=products.filter(p=>p.category===category);return list.length?`<section class="category-row"><div class="category-row-heading"><h3>${icons[category]||'✿'} ${escapeHtml(category)}</h3><span>${list.length} ${list.length===1?'little lovely':'little lovelies'}</span></div><div class="product-grid">${list.map(productCard).join('')}</div></section>`:''}).join('');
     const uncategorized=products.filter(p=>!CATEGORIES.includes(p.category));
     const extra=uncategorized.length?`<section class="category-row"><div class="category-row-heading"><h3>✿ More lovely things</h3></div><div class="product-grid">${uncategorized.map(productCard).join('')}</div></section>`:'';
-    $('#all-grid').innerHTML=sections+extra||'<div class="empty-state">Nothing in the collection just yet. Lovely things are on the way! ✿</div>';
+    grid.innerHTML=sections+extra||'<div class="empty-state">Nothing in the collection just yet. Lovely things are on the way! ✿</div>';
     return;
   }
+  grid.classList.remove('all-products-categorized');
   const list=products.filter(p=>p.category===filter);
-  $('#all-grid').innerHTML=list.length?list.map(productCard).join(''):'<div class="empty-state">Nothing in this collection just yet. Lovely things are on the way! ✿</div>';
+  grid.innerHTML=list.length?list.map(productCard).join(''):'<div class="empty-state">Nothing in this collection just yet. Lovely things are on the way! ✿</div>';
 }
 function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('#year').textContent=new Date().getFullYear();document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.site-header').classList.toggle('nav-open'));loadProducts();
+$('#year').textContent=new Date().getFullYear();document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.site-header').classList.toggle('nav-open'));
+loadProducts();
+
+// Navigate from homepage collection tiles to the matching product collection.
+document.addEventListener('click', event => {
+  const card = event.target.closest('a[data-jump]');
+  if (!card) return;
+  event.preventDefault();
+  const category = card.dataset.jump;
+  const filterBar = document.querySelector('#filters');
+  if (!filterBar || !CATEGORIES.includes(category)) return;
+  filterBar.querySelectorAll('button[data-filter]').forEach(button => {
+    button.classList.toggle('active', button.dataset.filter === category);
+  });
+  renderAll(category);
+  history.replaceState(null, '', '#all-products');
+  document.querySelector('#all-products')?.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
 
 
 // Product detail gallery controls.
