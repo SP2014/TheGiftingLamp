@@ -1,0 +1,4 @@
+# Local admin-only files
+/admin.html
+/css/admin.css
+/js/admin.js

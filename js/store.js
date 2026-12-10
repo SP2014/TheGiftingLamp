@@ -17,9 +17,25 @@ function productCard(p){
     <div class="product-info"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||'Thoughtfully made, just for you.')}</p><div class="product-meta"><span>${p.price?escapeHtml(p.price):'Made with love'}</span>${p.featured?'<span class="price">✦ LOVED</span>':''}</div></div>
   </article>`
 }
-function render(){const cg=$('#collection-grid');if(cg)cg.innerHTML=CATEGORIES.map(collectionCard).join('');const featured=products.filter(p=>p.featured||p.category==='Best Sellers');$('#featured-grid').innerHTML=featured.length?featured.map(productCard).join(''):'<div class="empty-state">Our favourite finds are being wrapped up. Check back soon! ✿</div>';const filters=$('#filters');filters.innerHTML='<button class="filter active" data-filter="All">Everything</button>'+CATEGORIES.map(c=>`<button class="filter" data-filter="${c}">${c}</button>`).join('');renderAll('All');filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAll(b.dataset.filter)});// Collection cards are handled by the delegated document listener below.}
+function render(){
+  const cg=$('#collection-grid');
+  if(cg)cg.innerHTML=CATEGORIES.map(collectionCard).join('');
+  const featuredGrid=$('#featured-grid');
+  if(featuredGrid){
+    const featured=products.filter(p=>p.featured||p.category==='Best Sellers');
+    featuredGrid.innerHTML=featured.length?featured.map(productCard).join(''):'<div class="empty-state">Our favourite finds are being wrapped up. Check back soon! ✿</div>';
+  }
+  const filters=$('#filters');
+  if(!filters)return;
+  filters.innerHTML='<button class="filter active" data-filter="All">Everything</button>'+CATEGORIES.map(c=>`<button class="filter" data-filter="${c}">${c}</button>`).join('');
+  renderAll('All');
+  filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAll(b.dataset.filter)});
+  // Collection cards are handled by the delegated document listener below.
+}
+
 function renderAll(filter){
   const grid=$('#all-grid');
+  if(!grid)return;
   if(filter==='All'){
     grid.classList.add('all-products-categorized');
     const sections=CATEGORIES.map(category=>{const list=products.filter(p=>p.category===category);return list.length?`<section class="category-row"><div class="category-row-heading"><h3>${icons[category]||'✿'} ${escapeHtml(category)}</h3><span>${list.length} ${list.length===1?'little lovely':'little lovelies'}</span></div><div class="product-grid">${list.map(productCard).join('')}</div></section>`:''}).join('');
