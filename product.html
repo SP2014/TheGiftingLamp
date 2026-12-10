@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover thoughtful handmade gifts at The Gifting Lamp.">
+<title>Product | The Gifting Lamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./"><span class="brand-mark">✳</span><span>the gifting <b>lamp</b><small>little things, lovely feelings</small></span></a>
+  <nav><a href="./#collections">Collections</a><a href="./#all-products">All gifts</a><a href="./#about">Our story</a></nav>
+  <a href="./#all-products" class="header-cta">Find a little lovely ↗</a>
+  <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+</header>
+<main class="detail-main"><div id="product-detail"><div class="detail-loading">Wrapping up the details… ✿</div></div></main>
+<footer><a class="brand" href="./"><span class="brand-mark">✳</span><span>the gifting <b>lamp</b><small>little things, lovely feelings</small></span></a><p>Thoughtfully made. Happily gifted. <span>© <span id="year"></span> The Gifting Lamp</span></p><a href="admin.html" class="admin-link">Studio login ↗</a></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.site-header').classList.toggle('nav-open'));</script>
+<script src="js/store.js"></script>
+</body></html>
