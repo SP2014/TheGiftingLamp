@@ -2,7 +2,7 @@ const CATEGORIES=['Gift Sets','DIY Kits','Custom Sets','Trinket Trays','Best Sel
 const icons={'Gift Sets':'🎁','DIY Kits':'🎨','Custom Sets':'💝','Trinket Trays':'🌼','Best Sellers':'⭐','Birthday Gifts':'🎂','Return Gifts':'🎀','Personalized Gifts':'💌'};
 const $=s=>document.querySelector(s);let products=[];
 async function loadProducts(){try{const r=await fetch('data/products.json',{cache:'no-store'});if(r.ok){const d=await r.json();products=Array.isArray(d)?d:[]}}catch(e){console.warn('Could not load catalogue',e)}render()}
-function collectionCard(c){return `<a class="collection-card" href="#all-products" data-jump="${c}"><span>${icons[c]||'✿'}</span><div><h3>${c}</h3><span>EXPLORE COLLECTION</span></div><b class="go">↗</b></a>`}
+function collectionCard(c){return `<a class="collection-card" href="products.html?category=${encodeURIComponent(c)}"><span>${icons[c]||'✿'}</span><div><h3>${c}</h3><span>EXPLORE COLLECTION</span></div><b class="go">↗</b></a>`}
 function productCard(p){
   const photos=Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]);
   const cover=photos[0];
@@ -28,9 +28,11 @@ function render(){
   const filters=$('#filters');
   if(!filters)return;
   filters.innerHTML='<button class="filter active" data-filter="All">Everything</button>'+CATEGORIES.map(c=>`<button class="filter" data-filter="${c}">${c}</button>`).join('');
-  renderAll('All');
+  const requestedCategory=new URLSearchParams(location.search).get('category');
+  const initialFilter=CATEGORIES.includes(requestedCategory)?requestedCategory:'All';
+  filters.querySelectorAll('button[data-filter]').forEach(button=>button.classList.toggle('active',button.dataset.filter===initialFilter));
+  renderAll(initialFilter);
   filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAll(b.dataset.filter)});
-  // Collection cards are handled by the delegated document listener below.
 }
 
 function renderAll(filter){
@@ -51,24 +53,6 @@ function renderAll(filter){
 function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('#year').textContent=new Date().getFullYear();document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.site-header').classList.toggle('nav-open'));
 loadProducts();
-
-// Navigate from homepage collection tiles to the matching product collection.
-document.addEventListener('click', event => {
-  const card = event.target.closest('a[data-jump]');
-  if (!card) return;
-  event.preventDefault();
-  const category = card.dataset.jump;
-  const filterBar = document.querySelector('#filters');
-  if (!filterBar || !CATEGORIES.includes(category)) return;
-  filterBar.querySelectorAll('button[data-filter]').forEach(button => {
-    button.classList.toggle('active', button.dataset.filter === category);
-  });
-  renderAll(category);
-  history.replaceState(null, '', '#all-products');
-  document.querySelector('#all-products')?.scrollIntoView({behavior:'smooth', block:'start'});
-});
-
-
 
 // Product detail gallery controls.
 document.addEventListener('click', event => {
@@ -101,7 +85,7 @@ async function renderProductDetail(){
   if(!data.length){try{const r=await fetch('data/products.json',{cache:'no-store'});if(r.ok)data=await r.json()}catch{}}
   const key=new URLSearchParams(location.search).get('id');
   const product=data.find(p=>String(p.id||p.name)===key);
-  if(!product){root.innerHTML='<div class="detail-not-found"><h1>We couldn’t find that lovely.</h1><a class="button" href="./#all-products">Back to all gifts</a></div>';return}
+  if(!product){root.innerHTML='<div class="detail-not-found"><h1>We couldn’t find that lovely.</h1><a class="button" href="products.html">Back to all gifts</a></div>';return}
   const photos=Array.isArray(product.images)&&product.images.length?product.images:(product.image?[product.image]:[]);
   const gallery=photos.length?`<div class="detail-gallery-wrap">
     <div class="detail-gallery" data-detail-gallery>${photos.map((src,i)=>`<img src="${src}" alt="${escapeHtml(product.name)} — photo ${i+1}" ${i?'loading="lazy"':''}>`).join('')}</div>
@@ -109,7 +93,7 @@ async function renderProductDetail(){
   </div>`:'<div class="detail-no-photo">✿ Photo coming soon</div>';
   root.innerHTML=`<div class="product-detail-layout">
     <div class="detail-visual">${gallery}${photos.length>1?`<p class="detail-photo-hint">Swipe to explore all ${photos.length} photos</p>`:''}</div>
-    <div class="detail-copy"><a class="back-link" href="./#all-products">← Back to collection</a><span class="eyebrow">${escapeHtml(product.category||'A little lovely')}</span><h1>${escapeHtml(product.name)}</h1>${product.featured?'<span class="detail-featured">✦ CUSTOMER FAVOURITE</span>':''}<div class="detail-price">${product.price?escapeHtml(product.price):'Made with love'}</div><p class="detail-description">${escapeHtml(product.description||'Thoughtfully made, just for you.')}</p><div class="detail-note">A thoughtful little something, made to bring a smile. ♡</div><a class="button detail-back-button" href="./#all-products">Explore more gifts ↗</a></div>
+    <div class="detail-copy"><a class="back-link" href="products.html">← Back to collection</a><span class="eyebrow">${escapeHtml(product.category||'A little lovely')}</span><h1>${escapeHtml(product.name)}</h1>${product.featured?'<span class="detail-featured">✦ CUSTOMER FAVOURITE</span>':''}<div class="detail-price">${product.price?escapeHtml(product.price):'Made with love'}</div><p class="detail-description">${escapeHtml(product.description||'Thoughtfully made, just for you.')}</p><div class="detail-note">A thoughtful little something, made to bring a smile. ♡</div><a class="button detail-back-button" href="products.html">Explore more gifts ↗</a></div>
   </div>`;
   document.title=`${product.name} | The Gifting Lamp`;
 }
