@@ -1,0 +1,5 @@
+{
+  "name": "the-gifting-lamp",
+  "private": true,
+  "scripts": { "start": "node server.js" }
+}

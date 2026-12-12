@@ -2,13 +2,13 @@
 
 A colourful, handmade-inspired static product catalogue with a browser-based admin studio.
 
-## Important GitHub Pages / upload limitation
+## Admin publishing
 
-GitHub Pages serves static HTML, CSS and JavaScript. It does not provide a private server endpoint for uploads or secure storage of GitHub credentials. This project intentionally does **not** ask for or embed a GitHub token.
+GitHub Pages serves static HTML, CSS and JavaScript and cannot run Git commands. For local one-click publishing, run `npm start` from the repository root and open `http://127.0.0.1:4173/admin.html`. The Studio Save button then writes `data/products.json` and creates a local Git commit. The server binds to localhost only and does not ask for or embed a GitHub token.
 
-The Studio dashboard (`admin.html`) lets you add/edit/delete products and photos in the current browser, then export `products.json`. The exported catalogue contains compressed WebP images as data URLs. Replace `data/products.json` in the repository with the exported file and commit/push. The included GitHub Actions workflow deploys on every push to `main`.
+The Studio dashboard (`admin.html`) lets you add/edit/delete products and photos in the current browser. When run through the local publishing server, uploaded photos are saved as compressed files under `assets/products/`, while `data/products.json` stores only their paths. The server commits both the catalogue and image files. The included GitHub Actions workflow deploys on every push to `main`.
 
-The browser-local draft is not shared across devices and clearing browser storage can remove it. Export backups regularly. For a true remote admin that uploads images and publishes changes with one click, add a server-side authenticated upload service (for example, a Cloudflare Worker) or another trusted backend. Do not put a personal access token in frontend JavaScript.
+The browser-local draft is not shared across devices and clearing browser storage can remove it. Export backups regularly. The local service commits only; push the commit separately. For a remote admin, add a server-side authenticated upload service. Do not put a personal access token in frontend JavaScript.
 
 ## Deploy to GitHub Pages
 
