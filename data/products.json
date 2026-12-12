@@ -1,219 +1,85 @@
 [
   {
-    "id": "b2d411a8-bb62-4d77-b538-c02f1fc1d87e",
-    "name": "Small Toys Diy kit",
-    "category": "DIY Kits",
-    "price": "180",
-    "description": "",
-    "images": [
-      "assets/products/b2d411a8-bb62-4d77-b538-c02f1fc1d87e-1.webp",
-      "assets/products/b2d411a8-bb62-4d77-b538-c02f1fc1d87e-2.webp"
-    ],
-    "image": "assets/products/b2d411a8-bb62-4d77-b538-c02f1fc1d87e-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:54:47.381Z"
-  },
-  {
-    "id": "7476f74c-79cb-4825-960c-97518e7cce47",
-    "name": "Square bubble triket tray",
-    "category": "Trinket Trays",
-    "price": "120",
-    "description": "",
-    "images": [
-      "assets/products/7476f74c-79cb-4825-960c-97518e7cce47-1.webp",
-      "assets/products/7476f74c-79cb-4825-960c-97518e7cce47-2.webp"
-    ],
-    "image": "assets/products/7476f74c-79cb-4825-960c-97518e7cce47-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:53:58.717Z"
-  },
-  {
-    "id": "a3a7730b-8e15-49cd-a559-6ab332d14069",
-    "name": "Lotus candle holder",
-    "category": "Trinket Trays",
-    "price": "80",
-    "description": "",
-    "images": [
-      "assets/products/a3a7730b-8e15-49cd-a559-6ab332d14069-1.webp",
-      "assets/products/a3a7730b-8e15-49cd-a559-6ab332d14069-2.webp",
-      "assets/products/a3a7730b-8e15-49cd-a559-6ab332d14069-3.webp"
-    ],
-    "image": "assets/products/a3a7730b-8e15-49cd-a559-6ab332d14069-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:52:50.991Z"
-  },
-  {
-    "id": "d9c30230-126d-4ee5-b169-7566b6a9862b",
-    "name": "Candle holder",
-    "category": "Trinket Trays",
-    "price": "70",
-    "description": "",
-    "images": [
-      "assets/products/d9c30230-126d-4ee5-b169-7566b6a9862b-1.webp",
-      "assets/products/d9c30230-126d-4ee5-b169-7566b6a9862b-2.webp",
-      "assets/products/d9c30230-126d-4ee5-b169-7566b6a9862b-3.webp"
-    ],
-    "image": "assets/products/d9c30230-126d-4ee5-b169-7566b6a9862b-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:51:39.788Z"
-  },
-  {
-    "id": "5bfb42e0-dc86-4249-9bfd-269c59594fbd",
-    "name": "Trophy DIY kit",
-    "category": "DIY Kits",
-    "price": "200",
-    "description": "",
-    "images": [
-      "assets/products/5bfb42e0-dc86-4249-9bfd-269c59594fbd-1.webp",
-      "assets/products/5bfb42e0-dc86-4249-9bfd-269c59594fbd-2.webp",
-      "assets/products/5bfb42e0-dc86-4249-9bfd-269c59594fbd-3.webp"
-    ],
-    "image": "assets/products/5bfb42e0-dc86-4249-9bfd-269c59594fbd-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:50:54.913Z"
-  },
-  {
-    "id": "673eec7a-5bee-4e19-ad7a-e33266a87820",
-    "name": "Trinket jar",
-    "category": "Trinket Trays",
-    "price": "80",
-    "description": "",
-    "images": [
-      "assets/products/673eec7a-5bee-4e19-ad7a-e33266a87820-1.webp",
-      "assets/products/673eec7a-5bee-4e19-ad7a-e33266a87820-2.webp",
-      "assets/products/673eec7a-5bee-4e19-ad7a-e33266a87820-3.webp"
-    ],
-    "image": "assets/products/673eec7a-5bee-4e19-ad7a-e33266a87820-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:50:07.713Z"
-  },
-  {
-    "id": "62d7daed-f43e-466f-acf4-d009148b950d",
-    "name": "Butterfly Toy 3",
-    "category": "DIY Kits",
-    "price": "80",
-    "description": "",
-    "images": [
-      "assets/products/62d7daed-f43e-466f-acf4-d009148b950d-1.webp"
-    ],
-    "image": "assets/products/62d7daed-f43e-466f-acf4-d009148b950d-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:48:39.896Z"
-  },
-  {
-    "id": "e17f8315-0ded-4024-af17-7f4fe0ae4cd4",
-    "name": "Butterfly Toy 2",
-    "category": "DIY Kits",
-    "price": "80",
-    "description": "",
-    "images": [
-      "assets/products/e17f8315-0ded-4024-af17-7f4fe0ae4cd4-1.webp"
-    ],
-    "image": "assets/products/e17f8315-0ded-4024-af17-7f4fe0ae4cd4-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:48:11.429Z"
-  },
-  {
-    "id": "639c1b06-59ad-4d6f-a372-7e04880686e3",
-    "name": "Butterfly Toy 1",
-    "category": "DIY Kits",
-    "price": "80",
-    "description": "",
-    "images": [
-      "assets/products/639c1b06-59ad-4d6f-a372-7e04880686e3-1.webp"
-    ],
-    "image": "assets/products/639c1b06-59ad-4d6f-a372-7e04880686e3-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T12:59:29.383Z"
-  },
-  {
-    "id": "c3c57659-9a94-48f6-93a2-e80a69ad6b29",
-    "name": "Welcome Home",
-    "category": "Return Gifts",
-    "price": "599",
-    "description": "",
-    "images": [
-      "assets/products/c3c57659-9a94-48f6-93a2-e80a69ad6b29-1.webp",
-      "assets/products/c3c57659-9a94-48f6-93a2-e80a69ad6b29-2.webp",
-      "assets/products/c3c57659-9a94-48f6-93a2-e80a69ad6b29-3.webp"
-    ],
-    "image": "assets/products/c3c57659-9a94-48f6-93a2-e80a69ad6b29-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T12:58:31.781Z"
-  },
-  {
-    "id": "352efe4c-8fa5-4563-91cd-15c3b129e6e4",
-    "name": "Sea Shell Tray",
-    "category": "Trinket Trays",
-    "price": "150",
-    "description": "",
-    "images": [
-      "assets/products/352efe4c-8fa5-4563-91cd-15c3b129e6e4-1.webp",
-      "assets/products/352efe4c-8fa5-4563-91cd-15c3b129e6e4-2.webp",
-      "assets/products/352efe4c-8fa5-4563-91cd-15c3b129e6e4-3.webp"
-    ],
-    "image": "assets/products/352efe4c-8fa5-4563-91cd-15c3b129e6e4-1.webp",
-    "featured": true,
-    "updatedAt": "2026-12-10T12:57:11.449Z"
-  },
-  {
-    "id": "11b624d1-04f6-473a-9b5f-0a2e7a01d5c6",
-    "name": "Round Bubble Tary",
-    "category": "Trinket Trays",
-    "price": "120",
-    "description": "",
-    "images": [
-      "assets/products/11b624d1-04f6-473a-9b5f-0a2e7a01d5c6-1.webp",
-      "assets/products/11b624d1-04f6-473a-9b5f-0a2e7a01d5c6-2.webp",
-      "assets/products/11b624d1-04f6-473a-9b5f-0a2e7a01d5c6-3.webp"
-    ],
-    "image": "assets/products/11b624d1-04f6-473a-9b5f-0a2e7a01d5c6-1.webp",
-    "featured": true,
-    "updatedAt": "2026-12-10T12:55:00.269Z"
-  },
-  {
-    "id": "96bd0ffb-2602-4e01-9f39-9da5b2ff5f8b",
-    "name": "Sea Theme Painting kit",
-    "category": "DIY Kits",
-    "price": "150",
-    "description": "",
-    "images": [
-      "assets/products/96bd0ffb-2602-4e01-9f39-9da5b2ff5f8b-1.webp",
-      "assets/products/96bd0ffb-2602-4e01-9f39-9da5b2ff5f8b-2.webp",
-      "assets/products/96bd0ffb-2602-4e01-9f39-9da5b2ff5f8b-3.webp"
-    ],
-    "image": "assets/products/96bd0ffb-2602-4e01-9f39-9da5b2ff5f8b-1.webp",
-    "featured": true,
-    "updatedAt": "2026-12-10T12:53:56.049Z"
-  },
-  {
-    "id": "e0f953bd-44ec-4d76-b9a3-76c9da819d33",
-    "name": "Couple set",
+    "id": "153d6580-272c-4202-90e8-139412db3f57",
+    "name": "Couple Gift set",
     "category": "Gift Sets",
-    "price": "1799",
+    "price": "999",
     "description": "",
     "images": [
-      "assets/products/e0f953bd-44ec-4d76-b9a3-76c9da819d33-1.webp",
-      "assets/products/e0f953bd-44ec-4d76-b9a3-76c9da819d33-2.webp",
-      "assets/products/e0f953bd-44ec-4d76-b9a3-76c9da819d33-3.webp"
+      "assets/products/153d6580-272c-4202-90e8-139412db3f57-1.webp",
+      "assets/products/153d6580-272c-4202-90e8-139412db3f57-2.webp"
     ],
-    "image": "assets/products/e0f953bd-44ec-4d76-b9a3-76c9da819d33-1.webp",
-    "featured": true,
-    "updatedAt": "2026-12-10T12:52:58.116Z"
+    "image": "assets/products/153d6580-272c-4202-90e8-139412db3f57-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-12T11:11:14.263Z"
   },
   {
-    "id": "7d8f5830-65fb-4085-9f96-dabd73e528a3",
-    "name": "Hey Girl",
-    "category": "Custom Sets",
-    "price": "499",
+    "id": "ae861df8-5a5e-4afc-8206-198f874167a2",
+    "name": "Bubble Tray",
+    "category": "Trinket Trays",
+    "price": "150",
     "description": "",
     "images": [
-      "assets/products/7d8f5830-65fb-4085-9f96-dabd73e528a3-1.webp",
-      "assets/products/7d8f5830-65fb-4085-9f96-dabd73e528a3-2.webp",
-      "assets/products/7d8f5830-65fb-4085-9f96-dabd73e528a3-3.webp"
+      "assets/products/ae861df8-5a5e-4afc-8206-198f874167a2-1.webp",
+      "assets/products/ae861df8-5a5e-4afc-8206-198f874167a2-2.webp"
     ],
-    "image": "assets/products/7d8f5830-65fb-4085-9f96-dabd73e528a3-1.webp",
-    "featured": true,
-    "updatedAt": "2026-12-10T12:51:39.643Z"
+    "image": "assets/products/ae861df8-5a5e-4afc-8206-198f874167a2-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-12T10:52:24.926Z"
+  },
+  {
+    "id": "472cbee8-b3b7-407b-ba39-861e70aa7ed1",
+    "name": "Oval Tray",
+    "category": "Trinket Trays",
+    "price": "140",
+    "description": "",
+    "images": [
+      "assets/products/472cbee8-b3b7-407b-ba39-861e70aa7ed1-1.webp"
+    ],
+    "image": "assets/products/472cbee8-b3b7-407b-ba39-861e70aa7ed1-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-12T10:51:57.744Z"
+  },
+  {
+    "id": "04b76c0c-a59b-435f-bca7-401ec4e0ebae",
+    "name": "Shell Tray",
+    "category": "Trinket Trays",
+    "price": "140",
+    "description": "",
+    "images": [
+      "assets/products/04b76c0c-a59b-435f-bca7-401ec4e0ebae-1.webp",
+      "assets/products/04b76c0c-a59b-435f-bca7-401ec4e0ebae-2.webp"
+    ],
+    "image": "assets/products/04b76c0c-a59b-435f-bca7-401ec4e0ebae-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-12T10:51:21.401Z"
+  },
+  {
+    "id": "c86d7934-01b7-4c6b-8042-a9c2b48f3260",
+    "name": "Heart Tray",
+    "category": "Trinket Trays",
+    "price": "100",
+    "description": "",
+    "images": [
+      "assets/products/c86d7934-01b7-4c6b-8042-a9c2b48f3260-1.webp",
+      "assets/products/c86d7934-01b7-4c6b-8042-a9c2b48f3260-2.webp"
+    ],
+    "image": "assets/products/c86d7934-01b7-4c6b-8042-a9c2b48f3260-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-12T10:50:43.123Z"
+  },
+  {
+    "id": "cbbcf3b9-703d-4288-bb7a-de5f605834da",
+    "name": "Heart Tray",
+    "category": "Trinket Trays",
+    "price": "100",
+    "description": "",
+    "images": [
+      "assets/products/cbbcf3b9-703d-4288-bb7a-de5f605834da-1.webp",
+      "assets/products/cbbcf3b9-703d-4288-bb7a-de5f605834da-2.webp"
+    ],
+    "image": "assets/products/cbbcf3b9-703d-4288-bb7a-de5f605834da-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-12T10:49:52.595Z"
   }
 ]
