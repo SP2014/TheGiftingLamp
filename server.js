@@ -36,10 +36,10 @@ function publish(products) {
     fs.copyFileSync(temp, file);
     fs.unlinkSync(temp);
     git(['add', '--', 'data/products.json', 'assets/products']);
-    try { execFileSync('git', ['diff', '--cached', '--quiet', '--', 'data/products.json', 'assets/products'], { cwd: root, stdio: 'ignore' }); return { committed: false, commit: null }; }
+    try { execFileSync('git', ['diff', '--cached', '--quiet', '--', 'data/products.json', 'assets/products'], { cwd: root, stdio: 'ignore' }); return { committed: false, commit: null, products: catalogue }; }
     catch (error) { if (error.status !== 1) throw error; }
     git(['commit', '--only', '-m', `Update catalogue: ${new Date().toISOString().slice(0, 10)}`, '--', 'data/products.json', 'assets/products']);
-    return { committed: true, commit: git(['rev-parse', 'HEAD']) };
+    return { committed: true, commit: git(['rev-parse', 'HEAD']), products: catalogue };
   } finally { if (fs.existsSync(temp)) fs.unlinkSync(temp); }
 }
 const server = http.createServer((req, res) => {
