@@ -1,18 +1,5 @@
 [
   {
-    "id": "0b1899db-268f-490f-a6e1-06629ca443d9",
-    "name": "Diy kit",
-    "category": "DIY Kits",
-    "price": "200",
-    "description": "",
-    "image": "assets/products/0b1899db-268f-490f-a6e1-06629ca443d9-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-09T17:42:15.937Z",
-    "images": [
-      "assets/products/0b1899db-268f-490f-a6e1-06629ca443d9-1.webp"
-    ]
-  },
-  {
     "id": "639c1b06-59ad-4d6f-a372-7e04880686e3",
     "name": "Butterfly Toy 1",
     "category": "DIY Kits",
@@ -116,62 +103,6 @@
     "updatedAt": "2026-12-10T12:51:39.643Z"
   },
   {
-    "id": "30575edd-71de-4d93-a7f8-07c940292a4d",
-    "name": "Small Toys Diy kit",
-    "category": "DIY Kits",
-    "price": "180",
-    "description": "",
-    "images": [
-      "assets/products/30575edd-71de-4d93-a7f8-07c940292a4d-1.webp",
-      "assets/products/30575edd-71de-4d93-a7f8-07c940292a4d-2.webp"
-    ],
-    "image": "assets/products/30575edd-71de-4d93-a7f8-07c940292a4d-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:55:15.945Z"
-  },
-  {
-    "id": "eabc1043-87f5-41f9-a4a8-343cd07e46d5",
-    "name": "Small Toys Diy kit",
-    "category": "DIY Kits",
-    "price": "180",
-    "description": "",
-    "images": [
-      "assets/products/eabc1043-87f5-41f9-a4a8-343cd07e46d5-1.webp",
-      "assets/products/eabc1043-87f5-41f9-a4a8-343cd07e46d5-2.webp"
-    ],
-    "image": "assets/products/eabc1043-87f5-41f9-a4a8-343cd07e46d5-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:55:05.730Z"
-  },
-  {
-    "id": "1c68f0c0-968a-47f4-b6db-1a30e22870b0",
-    "name": "Small Toys Diy kit",
-    "category": "DIY Kits",
-    "price": "180",
-    "description": "",
-    "images": [
-      "assets/products/1c68f0c0-968a-47f4-b6db-1a30e22870b0-1.webp",
-      "assets/products/1c68f0c0-968a-47f4-b6db-1a30e22870b0-2.webp"
-    ],
-    "image": "assets/products/1c68f0c0-968a-47f4-b6db-1a30e22870b0-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:55:04.376Z"
-  },
-  {
-    "id": "228e91e2-539e-40b2-a1fb-3dc23c7a080b",
-    "name": "Small Toys Diy kit",
-    "category": "DIY Kits",
-    "price": "180",
-    "description": "",
-    "images": [
-      "assets/products/228e91e2-539e-40b2-a1fb-3dc23c7a080b-1.webp",
-      "assets/products/228e91e2-539e-40b2-a1fb-3dc23c7a080b-2.webp"
-    ],
-    "image": "assets/products/228e91e2-539e-40b2-a1fb-3dc23c7a080b-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-10T13:54:53.542Z"
-  },
-  {
     "id": "b2d411a8-bb62-4d77-b538-c02f1fc1d87e",
     "name": "Small Toys Diy kit",
     "category": "DIY Kits",
@@ -217,7 +148,7 @@
   {
     "id": "d9c30230-126d-4ee5-b169-7566b6a9862b",
     "name": "Candle holder",
-    "category": "Trinket Trays",
+    "category": "Return Gifts",
     "price": "70",
     "description": "",
     "images": [
@@ -240,14 +171,14 @@
       "assets/products/5bfb42e0-dc86-4249-9bfd-269c59594fbd-2.webp",
       "assets/products/5bfb42e0-dc86-4249-9bfd-269c59594fbd-3.webp"
     ],
-    "image": "assets/products/5bfb42e0-dc86-4249-9bfd-269c59594fbd-1.webp",
+    "image": "assets/products/5bfb42e0-dc86-4249-9bfd-269c59594fbd-3.webp",
     "featured": false,
     "updatedAt": "2026-12-10T13:50:54.913Z"
   },
   {
     "id": "673eec7a-5bee-4e19-ad7a-e33266a87820",
     "name": "Trinket jar",
-    "category": "Trinket Trays",
+    "category": "Return Gifts",
     "price": "80",
     "description": "",
     "images": [
@@ -292,10 +223,9 @@
     "price": "999",
     "description": "",
     "images": [
-      "assets/products/153d6580-272c-4202-90e8-139412db3f57-1.webp",
       "assets/products/153d6580-272c-4202-90e8-139412db3f57-2.webp"
     ],
-    "image": "assets/products/153d6580-272c-4202-90e8-139412db3f57-1.webp",
+    "image": "assets/products/153d6580-272c-4202-90e8-139412db3f57-2.webp",
     "featured": false,
     "updatedAt": "2026-12-12T11:16:25.631Z"
   },
@@ -353,19 +283,5 @@
     "image": "assets/products/c86d7934-01b7-4c6b-8042-a9c2b48f3260-1.webp",
     "featured": false,
     "updatedAt": "2026-12-12T10:50:43.123Z"
-  },
-  {
-    "id": "cbbcf3b9-703d-4288-bb7a-de5f605834da",
-    "name": "Heart Tray",
-    "category": "Trinket Trays",
-    "price": "100",
-    "description": "",
-    "images": [
-      "assets/products/cbbcf3b9-703d-4288-bb7a-de5f605834da-1.webp",
-      "assets/products/cbbcf3b9-703d-4288-bb7a-de5f605834da-2.webp"
-    ],
-    "image": "assets/products/cbbcf3b9-703d-4288-bb7a-de5f605834da-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-12T10:49:52.595Z"
   }
 ]
