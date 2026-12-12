@@ -1,7 +1,7 @@
-const CATEGORIES=['Gift Sets','DIY Kits','Custom Sets','Trinket Trays','Best Sellers','Birthday Gifts','Return Gifts','Personalized Gifts'];const $=id=>document.getElementById(id);let items=[];let pendingImages=null;
-try{items=JSON.parse(localStorage.getItem('tgl-draft')||'[]');if(!Array.isArray(items))items=[]}catch{items=[]}
+const CATEGORIES=['Gift Sets','DIY Kits','Custom Sets','Trinket Trays','Best Sellers','Birthday Gifts','Return Gifts','Personalized Gifts'];const DRAFT_KEY='tgl-draft-v2';const $=id=>document.getElementById(id);let items=[];let pendingImages=null;
+try{localStorage.removeItem('tgl-draft');items=JSON.parse(localStorage.getItem(DRAFT_KEY)||'[]');if(!Array.isArray(items))items=[]}catch{items=[]}
 $('category').innerHTML=CATEGORIES.map(c=>`<option>${c}</option>`).join('');
-function persist(){localStorage.setItem('tgl-draft',JSON.stringify(items));renderList()}
+function persist(){localStorage.setItem(DRAFT_KEY,JSON.stringify(items));renderList()}
 function compress(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith('image/'))return reject(Error('Please choose image files only.'));const reader=new FileReader();reader.onerror=()=>reject(Error('Could not read this image.'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(Error('This image could not be opened.'));img.onload=()=>{const scale=Math.min(1,1500/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/webp',.78))};img.src=reader.result};reader.readAsDataURL(file)})}
 function currentImages(product){return Array.isArray(product?.images)&&product.images.length?product.images:(product?.image?[product.image]:[])}
 function showPreview(images){$('preview').innerHTML=images.length?images.map((src,i)=>`<div class="preview-item"><img src="${src}" alt="Product photo ${i+1}"><small>Photo ${i+1}</small></div>`).join(''):'<span>✿ Your photo previews will appear here</span>'}

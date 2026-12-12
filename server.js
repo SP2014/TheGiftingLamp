@@ -42,7 +42,8 @@ function mergeCatalogue(incoming) {
 }
 function publish(products) {
   if (!Array.isArray(products)) throw Error('The request must contain a product array.');
-  const catalogue = externalizeImages(mergeCatalogue(products));
+  const publishedProducts = externalizeImages(products);
+  const catalogue = mergeCatalogue(publishedProducts);
   const file = path.join(root, 'data', 'products.json');
   const temp = file + '.tmp';
   fs.writeFileSync(temp, JSON.stringify(catalogue, null, 2) + '\n', 'utf8');
@@ -50,10 +51,10 @@ function publish(products) {
     fs.copyFileSync(temp, file);
     fs.unlinkSync(temp);
     git(['add', '--', 'data/products.json', 'assets/products']);
-    try { execFileSync('git', ['diff', '--cached', '--quiet', '--', 'data/products.json', 'assets/products'], { cwd: root, stdio: 'ignore' }); return { committed: false, commit: null, products: catalogue }; }
+    try { execFileSync('git', ['diff', '--cached', '--quiet', '--', 'data/products.json', 'assets/products'], { cwd: root, stdio: 'ignore' }); return { committed: false, commit: null, products: publishedProducts }; }
     catch (error) { if (error.status !== 1) throw error; }
     git(['commit', '--only', '-m', `Update catalogue: ${new Date().toISOString().slice(0, 10)}`, '--', 'data/products.json', 'assets/products']);
-    return { committed: true, commit: git(['rev-parse', 'HEAD']), products: catalogue };
+    return { committed: true, commit: git(['rev-parse', 'HEAD']), products: publishedProducts };
   } finally { if (fs.existsSync(temp)) fs.unlinkSync(temp); }
 }
 const server = http.createServer((req, res) => {
