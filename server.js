@@ -6,7 +6,7 @@ const { execFileSync } = require('child_process');
 const root = __dirname;
 const port = Number(process.env.PORT || 4173);
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
-function send(res, status, body) { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); }
+function send(res, status, body) { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type' }); res.end(JSON.stringify(body)); }
 function git(args) { return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(); }
 function productImages(product) { return Array.isArray(product.images) && product.images.length ? product.images : (product.image ? [product.image] : []); }
 function imagePath(product, index, source) {
@@ -43,6 +43,7 @@ function publish(products) {
   } finally { if (fs.existsSync(temp)) fs.unlinkSync(temp); }
 }
 const server = http.createServer((req, res) => {
+  if (req.method === 'OPTIONS' && req.url === '/api/publish') { res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' }); return res.end(); }
   if (req.method === 'POST' && req.url === '/api/publish') {
     let data = '';
     req.on('data', chunk => { data += chunk; if (data.length > 25 * 1024 * 1024) req.destroy(); });
