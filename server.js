@@ -26,9 +26,23 @@ function externalizeImages(products) {
     return { ...product, images, image: images[0] || '' };
   });
 }
+function existingCatalogue() {
+  const file = path.join(root, 'data', 'products.json');
+  try { const products = JSON.parse(fs.readFileSync(file, 'utf8')); return Array.isArray(products) ? products : []; }
+  catch { return []; }
+}
+function mergeCatalogue(incoming) {
+  const merged = existingCatalogue();
+  for (const product of incoming) {
+    const index = merged.findIndex(existing => String(existing.id) === String(product.id));
+    if (index >= 0) merged[index] = product;
+    else merged.push(product);
+  }
+  return merged;
+}
 function publish(products) {
   if (!Array.isArray(products)) throw Error('The request must contain a product array.');
-  const catalogue = externalizeImages(products);
+  const catalogue = externalizeImages(mergeCatalogue(products));
   const file = path.join(root, 'data', 'products.json');
   const temp = file + '.tmp';
   fs.writeFileSync(temp, JSON.stringify(catalogue, null, 2) + '\n', 'utf8');
