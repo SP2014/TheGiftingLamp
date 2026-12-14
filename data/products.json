@@ -352,5 +352,19 @@
     "image": "assets/products/c02a2580-31e2-4758-8d49-f105c414bb08-1.webp",
     "featured": false,
     "updatedAt": "2026-12-14T17:08:40.991Z"
+  },
+  {
+    "id": "2cd24a0d-4f51-4196-8d0d-19ff1b59a567",
+    "name": "Heart Tray",
+    "category": "Trinket Trays",
+    "price": "80",
+    "description": "",
+    "images": [
+      "assets/products/2cd24a0d-4f51-4196-8d0d-19ff1b59a567-1.webp",
+      "assets/products/2cd24a0d-4f51-4196-8d0d-19ff1b59a567-2.webp"
+    ],
+    "image": "assets/products/2cd24a0d-4f51-4196-8d0d-19ff1b59a567-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-14T17:09:40.613Z"
   }
 ]
