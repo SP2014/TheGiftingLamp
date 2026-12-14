@@ -381,5 +381,20 @@
     "image": "assets/products/73481bcc-2067-410f-b1e4-3e5350769847-1.webp",
     "featured": true,
     "updatedAt": "2026-12-14T17:16:01.339Z"
+  },
+  {
+    "id": "916664b9-ab90-48c1-9706-69109b965e21",
+    "name": "Eye Glass Tray",
+    "category": "Custom Sets",
+    "price": "250",
+    "description": "",
+    "images": [
+      "assets/products/916664b9-ab90-48c1-9706-69109b965e21-1.webp",
+      "assets/products/916664b9-ab90-48c1-9706-69109b965e21-2.webp",
+      "assets/products/916664b9-ab90-48c1-9706-69109b965e21-3.webp"
+    ],
+    "image": "assets/products/916664b9-ab90-48c1-9706-69109b965e21-1.webp",
+    "featured": true,
+    "updatedAt": "2026-12-14T17:20:39.995Z"
   }
 ]
