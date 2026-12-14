@@ -60,6 +60,35 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+      - name: Wait for Pages artifact
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const deadline = Date.now() + 60000;
+            let found = false;
+
+            while (Date.now() < deadline) {
+              const artifacts = await github.paginate(
+                github.rest.actions.listWorkflowRunArtifacts,
+                {
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  run_id: context.runId,
+                  per_page: 100
+                }
+              );
+
+              if (artifacts.some(({ name }) => name === 'github-pages')) {
+                found = true;
+                break;
+              }
+
+              await new Promise((resolve) => setTimeout(resolve, 5000));
+            }
+
+            if (!found) {
+              core.setFailed('The github-pages artifact was not available after 60 seconds.');
+            }
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
