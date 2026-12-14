@@ -1,13 +1,14 @@
 const CATEGORIES=['Gift Sets','DIY Kits','Custom Sets','Trinket Trays','Best Sellers','Birthday Gifts','Return Gifts','Personalized Gifts'];
 const icons={'Gift Sets':'🎁','DIY Kits':'🎨','Custom Sets':'💝','Trinket Trays':'🌼','Best Sellers':'⭐','Birthday Gifts':'🎂','Return Gifts':'🎀','Personalized Gifts':'💌'};
-const $=s=>document.querySelector(s);let products=[];
-async function loadProducts(){try{const r=await fetch('data/products.json',{cache:'no-store'});if(r.ok){const d=await r.json();products=Array.isArray(d)?d:[]}}catch(e){console.warn('Could not load catalogue',e)}render()}
+const PAGE_SIZE=8;const $=s=>document.querySelector(s);let products=[];let currentFilter='All';let currentPage=1;
+function setLoading(loading){document.querySelectorAll('#catalogue-loading').forEach(node=>node.hidden=!loading)}
+async function loadProducts(){setLoading(true);try{const r=await fetch('data/products.json',{cache:'reload'});if(r.ok){const d=await r.json();products=Array.isArray(d)?d:[]}}catch(e){console.warn('Could not load catalogue',e)}render();setLoading(false)}
 function collectionCard(c){return `<a class="collection-card" href="products.html?category=${encodeURIComponent(c)}"><span>${icons[c]||'✿'}</span><div><h3>${c}</h3><span>EXPLORE COLLECTION</span></div><b class="go">↗</b></a>`}
 function productCard(p){
   const photos=Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]);
   const cover=photos[0];
   const productUrl=`product.html?id=${encodeURIComponent(p.id||p.name)}`;
-  const image=cover?`<img src="${cover}" alt="${escapeHtml(p.name)}" loading="lazy">`:`<div class="no-photo">✿</div>`;
+  const image=cover?`<img src="${cover}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async">`:`<div class="no-photo">✿</div>`;
   return `<article class="product-card">
     <a class="product-image product-image-link" href="${productUrl}" aria-label="View ${escapeHtml(p.name)} details">
       ${image}
@@ -31,25 +32,29 @@ function render(){
   const requestedCategory=new URLSearchParams(location.search).get('category');
   const initialFilter=CATEGORIES.includes(requestedCategory)?requestedCategory:'All';
   filters.querySelectorAll('button[data-filter]').forEach(button=>button.classList.toggle('active',button.dataset.filter===initialFilter));
-  renderAll(initialFilter);
-  filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAll(b.dataset.filter)});
+  currentFilter=initialFilter;currentPage=Math.max(1,Number(new URLSearchParams(location.search).get('page'))||1);renderAll(currentFilter,currentPage);
+  filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));currentFilter=b.dataset.filter;currentPage=1;renderAll(currentFilter,currentPage)});
+  $('#pagination')?.addEventListener('click',e=>{const button=e.target.closest('button[data-page]');if(!button)return;currentPage=Number(button.dataset.page);renderAll(currentFilter,currentPage);document.querySelector('#all-products')?.scrollIntoView({behavior:'smooth',block:'start'})});
 }
 
-function renderAll(filter){
+function renderAll(filter,page=1){
   const grid=$('#all-grid');
   if(!grid)return;
+  const list=filter==='All'?products:products.filter(p=>p.category===filter);
+  const start=(page-1)*PAGE_SIZE;const visible=list.slice(start,start+PAGE_SIZE);
   if(filter==='All'){
     grid.classList.add('all-products-categorized');
-    const sections=CATEGORIES.map(category=>{const list=products.filter(p=>p.category===category);return list.length?`<section class="category-row"><div class="category-row-heading"><h3>${icons[category]||'✿'} ${escapeHtml(category)}</h3><span>${list.length} ${list.length===1?'little lovely':'little lovelies'}</span></div><div class="product-grid">${list.map(productCard).join('')}</div></section>`:''}).join('');
-    const uncategorized=products.filter(p=>!CATEGORIES.includes(p.category));
+    const sections=CATEGORIES.map(category=>{const categoryList=visible.filter(p=>p.category===category);return categoryList.length?`<section class="category-row"><div class="category-row-heading"><h3>${icons[category]||'✿'} ${escapeHtml(category)}</h3><span>${categoryList.length} shown</span></div><div class="product-grid">${categoryList.map(productCard).join('')}</div></section>`:''}).join('');
+    const uncategorized=visible.filter(p=>!CATEGORIES.includes(p.category));
     const extra=uncategorized.length?`<section class="category-row"><div class="category-row-heading"><h3>✿ More lovely things</h3></div><div class="product-grid">${uncategorized.map(productCard).join('')}</div></section>`:'';
     grid.innerHTML=sections+extra||'<div class="empty-state">Nothing in the collection just yet. Lovely things are on the way! ✿</div>';
-    return;
+  } else {
+    grid.classList.remove('all-products-categorized');
+    grid.innerHTML=visible.length?visible.map(productCard).join(''):'<div class="empty-state">Nothing in this collection just yet. Lovely things are on the way! ✿</div>';
   }
-  grid.classList.remove('all-products-categorized');
-  const list=products.filter(p=>p.category===filter);
-  grid.innerHTML=list.length?list.map(productCard).join(''):'<div class="empty-state">Nothing in this collection just yet. Lovely things are on the way! ✿</div>';
+  renderPagination(list.length,page);
 }
+function renderPagination(total,page){const pagination=$('#pagination');if(!pagination)return;const pages=Math.ceil(total/PAGE_SIZE);if(pages<2){pagination.innerHTML='';return}const buttons=[];if(page>1)buttons.push(`<button class="page-button" data-page="${page-1}" aria-label="Previous page">←</button>`);for(let number=1;number<=pages;number++)buttons.push(`<button class="page-button${number===page?' active':''}" data-page="${number}" aria-current="${number===page?'page':'false'}">${number}</button>`);if(page<pages)buttons.push(`<button class="page-button" data-page="${page+1}" aria-label="Next page">→</button>`);pagination.innerHTML=buttons.join('')}
 function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('#year').textContent=new Date().getFullYear();document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.site-header').classList.toggle('nav-open'));
 loadProducts();
@@ -98,3 +103,4 @@ async function renderProductDetail(){
   document.title=`${product.name} | The Gifting Lamp`;
 }
 if(document.querySelector('#product-detail')) renderProductDetail();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
