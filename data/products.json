@@ -337,5 +337,20 @@
     "image": "assets/products/ceccf38e-c4a3-4042-a814-73695eedeee3-1.webp",
     "featured": false,
     "updatedAt": "2026-12-14T17:07:44.441Z"
+  },
+  {
+    "id": "c02a2580-31e2-4758-8d49-f105c414bb08",
+    "name": "Big Round Tray",
+    "category": "Trinket Trays",
+    "price": "220",
+    "description": "",
+    "images": [
+      "assets/products/c02a2580-31e2-4758-8d49-f105c414bb08-1.webp",
+      "assets/products/c02a2580-31e2-4758-8d49-f105c414bb08-2.webp",
+      "assets/products/c02a2580-31e2-4758-8d49-f105c414bb08-3.webp"
+    ],
+    "image": "assets/products/c02a2580-31e2-4758-8d49-f105c414bb08-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-14T17:08:40.991Z"
   }
 ]
