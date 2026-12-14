@@ -425,5 +425,18 @@
     "image": "assets/products/f0d87951-dcd2-4ad4-ace9-d027a0a4dffe-1.webp",
     "featured": false,
     "updatedAt": "2026-12-14T17:33:25.473Z"
+  },
+  {
+    "id": "10515510-a0ad-4165-9345-f64e4b30f4e2",
+    "name": "Evil Eye Coster",
+    "category": "Return Gifts",
+    "price": "799",
+    "description": "",
+    "images": [
+      "assets/products/10515510-a0ad-4165-9345-f64e4b30f4e2-1.webp"
+    ],
+    "image": "assets/products/10515510-a0ad-4165-9345-f64e4b30f4e2-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-14T17:34:50.698Z"
   }
 ]
