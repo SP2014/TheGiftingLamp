@@ -311,5 +311,18 @@
     "image": "assets/products/c5d6b81c-feec-4eec-b94b-1e048a978f7d-1.webp",
     "featured": false,
     "updatedAt": "2026-12-14T17:05:08.511Z"
+  },
+  {
+    "id": "0cd2c513-fdbf-44f6-883c-a8bedb7aeaaa",
+    "name": "Coaster Tray",
+    "category": "Trinket Trays",
+    "price": "60",
+    "description": "",
+    "images": [
+      "assets/products/0cd2c513-fdbf-44f6-883c-a8bedb7aeaaa-1.webp"
+    ],
+    "image": "assets/products/0cd2c513-fdbf-44f6-883c-a8bedb7aeaaa-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-14T17:06:52.926Z"
   }
 ]
