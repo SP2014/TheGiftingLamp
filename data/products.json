@@ -452,5 +452,20 @@
     "image": "assets/products/0f89a055-9440-4144-844b-a164ffbe3de2-1.webp",
     "featured": true,
     "updatedAt": "2026-12-14T17:36:22.372Z"
+  },
+  {
+    "id": "3382c8f6-2128-4aa7-9a76-f66b816b848c",
+    "name": "Princess Castle DIY set",
+    "category": "DIY Kits",
+    "price": "150",
+    "description": "",
+    "images": [
+      "assets/products/3382c8f6-2128-4aa7-9a76-f66b816b848c-1.webp",
+      "assets/products/3382c8f6-2128-4aa7-9a76-f66b816b848c-2.webp",
+      "assets/products/3382c8f6-2128-4aa7-9a76-f66b816b848c-3.webp"
+    ],
+    "image": "assets/products/3382c8f6-2128-4aa7-9a76-f66b816b848c-1.webp",
+    "featured": true,
+    "updatedAt": "2026-12-14T17:38:37.734Z"
   }
 ]
