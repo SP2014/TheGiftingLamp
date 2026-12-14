@@ -411,5 +411,19 @@
     "image": "assets/products/c3a420eb-7775-490c-8a1f-4bf7748a6296-1.webp",
     "featured": false,
     "updatedAt": "2026-12-14T17:26:35.163Z"
+  },
+  {
+    "id": "f0d87951-dcd2-4ad4-ace9-d027a0a4dffe",
+    "name": "Trinket Set 1",
+    "category": "Gift Sets",
+    "price": "499",
+    "description": "",
+    "images": [
+      "assets/products/f0d87951-dcd2-4ad4-ace9-d027a0a4dffe-1.webp",
+      "assets/products/f0d87951-dcd2-4ad4-ace9-d027a0a4dffe-2.webp"
+    ],
+    "image": "assets/products/f0d87951-dcd2-4ad4-ace9-d027a0a4dffe-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-14T17:33:25.473Z"
   }
 ]
