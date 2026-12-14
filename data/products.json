@@ -297,5 +297,19 @@
     "image": "assets/products/99bd62ce-2d7d-4c93-b939-10a89fb65b47-1.webp",
     "featured": false,
     "updatedAt": "2026-12-14T16:49:51.096Z"
+  },
+  {
+    "id": "c5d6b81c-feec-4eec-b94b-1e048a978f7d",
+    "name": "Oval line Trinket Tray",
+    "category": "Trinket Trays",
+    "price": "140",
+    "description": "",
+    "images": [
+      "assets/products/c5d6b81c-feec-4eec-b94b-1e048a978f7d-1.webp",
+      "assets/products/c5d6b81c-feec-4eec-b94b-1e048a978f7d-2.webp"
+    ],
+    "image": "assets/products/c5d6b81c-feec-4eec-b94b-1e048a978f7d-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-14T17:05:08.511Z"
   }
 ]
