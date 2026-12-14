@@ -396,5 +396,20 @@
     "image": "assets/products/916664b9-ab90-48c1-9706-69109b965e21-1.webp",
     "featured": true,
     "updatedAt": "2026-12-14T17:20:39.995Z"
+  },
+  {
+    "id": "c3a420eb-7775-490c-8a1f-4bf7748a6296",
+    "name": "Flower Vase Combo",
+    "category": "Gift Sets",
+    "price": "499",
+    "description": "",
+    "images": [
+      "assets/products/c3a420eb-7775-490c-8a1f-4bf7748a6296-1.webp",
+      "assets/products/c3a420eb-7775-490c-8a1f-4bf7748a6296-2.webp",
+      "assets/products/c3a420eb-7775-490c-8a1f-4bf7748a6296-3.webp"
+    ],
+    "image": "assets/products/c3a420eb-7775-490c-8a1f-4bf7748a6296-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-14T17:26:35.163Z"
   }
 ]
