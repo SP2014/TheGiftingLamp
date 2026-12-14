@@ -438,5 +438,19 @@
     "image": "assets/products/10515510-a0ad-4165-9345-f64e4b30f4e2-1.webp",
     "featured": false,
     "updatedAt": "2026-12-14T17:34:50.698Z"
+  },
+  {
+    "id": "0f89a055-9440-4144-844b-a164ffbe3de2",
+    "name": "Sunflower Coster",
+    "category": "Return Gifts",
+    "price": "100",
+    "description": "",
+    "images": [
+      "assets/products/0f89a055-9440-4144-844b-a164ffbe3de2-1.webp",
+      "assets/products/0f89a055-9440-4144-844b-a164ffbe3de2-2.webp"
+    ],
+    "image": "assets/products/0f89a055-9440-4144-844b-a164ffbe3de2-1.webp",
+    "featured": true,
+    "updatedAt": "2026-12-14T17:36:22.372Z"
   }
 ]
