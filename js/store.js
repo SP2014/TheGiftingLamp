@@ -3,7 +3,7 @@ const icons={'Gift Sets':'🎁','DIY Kits':'🎨','Custom Sets':'💝','Trinket 
 const PAGE_SIZE=8;const $=s=>document.querySelector(s);let products=[];let currentFilter='All';let currentPage=1;
 function setLoading(loading){document.querySelectorAll('#catalogue-loading').forEach(node=>node.hidden=!loading)}
 async function loadProducts(){setLoading(true);try{const r=await fetch('data/products.json',{cache:'reload'});if(r.ok){const d=await r.json();products=Array.isArray(d)?d:[]}}catch(e){console.warn('Could not load catalogue',e)}render();setLoading(false)}
-function collectionCard(c){return `<a class="collection-card" href="products.html?category=${encodeURIComponent(c)}"><span>${icons[c]||'✿'}</span><div><h3>${c}</h3><span>EXPLORE COLLECTION</span></div><b class="go">↗</b></a>`}
+function collectionCard(c){const match=c==='Best Sellers'?products.find(p=>p.featured&&((p.images&&p.images[0])||p.image)):products.find(p=>p.category===c&&((p.images&&p.images[0])||p.image));const cover=match?.images?.[0]||match?.image;return `<a class="collection-card" href="products.html?category=${encodeURIComponent(c)}">${cover?`<img class="collection-bg" src="${escapeHtml(cover)}" alt="" loading="lazy" decoding="async">`:''}<span class="collection-icon">${icons[c]||'✿'}</span><div><h3>${escapeHtml(c)}</h3><span>EXPLORE COLLECTION</span></div><b class="go">↗</b></a>`}
 function productCard(p){
   const photos=Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]);
   const cover=photos[0];
@@ -56,6 +56,7 @@ function renderAll(filter,page=1){
 }
 function renderPagination(total,page){const pagination=$('#pagination');if(!pagination)return;const pages=Math.ceil(total/PAGE_SIZE);if(pages<2){pagination.innerHTML='';return}const buttons=[];if(page>1)buttons.push(`<button class="page-button" data-page="${page-1}" aria-label="Previous page">←</button>`);for(let number=1;number<=pages;number++)buttons.push(`<button class="page-button${number===page?' active':''}" data-page="${number}" aria-current="${number===page?'page':'false'}">${number}</button>`);if(page<pages)buttons.push(`<button class="page-button" data-page="${page+1}" aria-label="Next page">→</button>`);pagination.innerHTML=buttons.join('')}
 function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function formatRegularPrice(value){const text=String(value||'').trim();return text&&!/(₹|\brs\.?\b)/i.test(text)?`${text} Rs`:text}
 $('#year').textContent=new Date().getFullYear();document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.site-header').classList.toggle('nav-open'));
 loadProducts();
 
@@ -117,7 +118,7 @@ async function enhanceProductDetail(){
   let attempts=0;
   while(!root.querySelector('.product-detail-layout')&&attempts<50){await new Promise(resolve=>setTimeout(resolve,50));attempts++}
   const price=root.querySelector('.detail-price');
-  if(price){price.outerHTML=`<div class="detail-prices"><div class="detail-price-option"><span>Regular price</span><strong>${product.price?escapeHtml(product.price):'Made with love'}</strong></div>${product.bulkPrice?`<div class="detail-price-option detail-bulk-price"><span>Bulk price</span><strong>${escapeHtml(product.bulkPrice)}</strong><small>Ask us about larger quantities</small></div>`:''}</div>`}
+  if(price){price.outerHTML=`<div class="detail-prices"><div class="detail-price-option"><span>Regular price</span><strong>${product.price?escapeHtml(formatRegularPrice(product.price)):'Made with love'}</strong></div>${product.bulkPrice?`<div class="detail-price-option detail-bulk-price"><span>Bulk price</span><strong>${escapeHtml(product.bulkPrice)}</strong><small>Ask us about larger quantities</small></div>`:''}</div>`}
   const related=data.filter(candidate=>candidate.id!==product.id&&candidate.category===product.category).slice(0,4);
   if(!related.length||root.querySelector('.related-section'))return;
   root.insertAdjacentHTML('beforeend',`<section class="related-section"><div class="section-heading"><div><span class="eyebrow">MORE TO LOVE</span><h2>You may <em>like.</em></h2></div><a class="text-link" href="products.html?category=${encodeURIComponent(product.category||'')}">See the collection ↗</a></div><div class="product-grid related-grid">${related.map(productCard).join('')}</div></section>`);
