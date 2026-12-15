@@ -104,3 +104,22 @@ async function renderProductDetail(){
 }
 if(document.querySelector('#product-detail')) renderProductDetail();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// Add optional bulk pricing and same-category recommendations after the core detail view loads.
+async function enhanceProductDetail(){
+  const root=document.querySelector('#product-detail');
+  if(!root)return;
+  let data=products;
+  if(!data.length){try{const response=await fetch('data/products.json',{cache:'no-store'});if(response.ok)data=await response.json()}catch{return}}
+  const key=new URLSearchParams(location.search).get('id');
+  const product=data.find(p=>String(p.id||p.name)===key);
+  if(!product)return;
+  let attempts=0;
+  while(!root.querySelector('.product-detail-layout')&&attempts<50){await new Promise(resolve=>setTimeout(resolve,50));attempts++}
+  const price=root.querySelector('.detail-price');
+  if(price){price.outerHTML=`<div class="detail-prices"><div class="detail-price-option"><span>Regular price</span><strong>${product.price?escapeHtml(product.price):'Made with love'}</strong></div>${product.bulkPrice?`<div class="detail-price-option detail-bulk-price"><span>Bulk price</span><strong>${escapeHtml(product.bulkPrice)}</strong><small>Ask us about larger quantities</small></div>`:''}</div>`}
+  const related=data.filter(candidate=>candidate.id!==product.id&&candidate.category===product.category).slice(0,4);
+  if(!related.length||root.querySelector('.related-section'))return;
+  root.insertAdjacentHTML('beforeend',`<section class="related-section"><div class="section-heading"><div><span class="eyebrow">MORE TO LOVE</span><h2>You may <em>like.</em></h2></div><a class="text-link" href="products.html?category=${encodeURIComponent(product.category||'')}">See the collection ↗</a></div><div class="product-grid related-grid">${related.map(productCard).join('')}</div></section>`);
+}
+if(document.querySelector('#product-detail')) enhanceProductDetail();

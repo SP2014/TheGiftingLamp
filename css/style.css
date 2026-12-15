@@ -28,10 +28,11 @@
 .detail-copy h1{font:clamp(38px,5vw,58px)/1.08 var(--serif);margin:0 0 18px;color:var(--ink)}
 .detail-featured{display:inline-block;background:#f5e8b9;padding:7px 11px;border-radius:20px;font-size:9px;letter-spacing:1px}
 .detail-price{font:24px var(--serif);margin:25px 0;color:var(--ink)}
+.detail-prices{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}.detail-price-option{min-width:150px;padding:14px 16px;border:1px solid var(--line);background:#fffdf8;border-radius:4px}.detail-price-option span,.detail-price-option small{display:block;font-size:10px;color:var(--muted)}.detail-price-option strong{display:block;margin-top:6px;font:24px var(--serif);color:var(--ink)}.detail-bulk-price{border-color:var(--orange);background:#fff4ed}.detail-bulk-price strong{color:var(--orange)}.detail-price-option small{margin-top:7px;line-height:1.4}.related-section{max-width:1160px;margin:90px auto 0;padding-top:65px;border-top:1px solid var(--line)}.related-section .section-heading{margin-bottom:30px}.related-section h2{font:clamp(32px,4vw,48px)/1.1 var(--serif);letter-spacing:-1.5px;margin:12px 0 0}.related-section h2 em{color:var(--orange);font-weight:500}
 .detail-description{font:16px/1.8 var(--sans);color:#76695d;white-space:pre-line}
 .detail-note{margin:30px 0;padding:18px;background:#f4e9df;color:#76695d;font:italic 15px/1.6 var(--serif)}
 .detail-back-button{display:inline-flex;margin-top:5px}
-@media(max-width:750px){.detail-main{padding:30px 6% 65px}.product-detail-layout{grid-template-columns:1fr;gap:24px}.detail-gallery-wrap{aspect-ratio:1/1}.back-link{margin-bottom:24px}.detail-copy{padding:0 2px}}
+@media(max-width:750px){.detail-main{padding:30px 6% 65px}.product-detail-layout{grid-template-columns:1fr;gap:24px}.detail-gallery-wrap{aspect-ratio:1/1}.detail-copy{position:relative;padding:42px 2px 0}.back-link{position:absolute;top:0;right:2px;margin:0;padding:8px 11px;border:1px solid var(--line);border-radius:20px;background:var(--paper);font-size:10px;white-space:nowrap}.related-section{margin-top:55px;padding-top:45px}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 
 .category-row{margin:0 0 48px}.category-row-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}.category-row-heading h3{font:26px var(--serif);margin:0;color:var(--ink)}.category-row-heading>span{font-size:10px;color:var(--muted);white-space:nowrap}.category-row .product-grid{margin:0}
 
