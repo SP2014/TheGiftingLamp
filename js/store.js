@@ -15,7 +15,7 @@ function productCard(p){
       <span class="product-tag">${escapeHtml(p.category||'A little lovely')}</span>
       ${photos.length>1?`<span class="photo-count">${photos.length} PHOTOS ↗</span>`:''}
     </a>
-    <div class="product-info"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||'Thoughtfully made, just for you.')}</p><div class="product-meta"><span>${p.price?escapeHtml(p.price):'Made with love'}</span>${p.featured?'<span class="price">✦ LOVED</span>':''}</div></div>
+    <div class="product-info"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||'Thoughtfully made, just for you.')}</p><div class="product-meta"><span>${p.price?escapeHtml(formatRegularPrice(p.price)):'Made with love'}</span>${p.featured?'<span class="price">✦ LOVED</span>':''}</div></div>
   </article>`
 }
 function render(){

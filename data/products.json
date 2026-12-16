@@ -32,7 +32,8 @@
     "name": "Sea Shell Tray",
     "category": "Trinket Trays",
     "price": "150",
-    "description": "",
+    "bulkPrice": "130",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/352efe4c-8fa5-4563-91cd-15c3b129e6e4-1.webp",
       "assets/products/352efe4c-8fa5-4563-91cd-15c3b129e6e4-2.webp",
@@ -47,7 +48,8 @@
     "name": "Round Bubble Tary",
     "category": "Trinket Trays",
     "price": "120",
-    "description": "",
+    "bulkPrice": "89",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/11b624d1-04f6-473a-9b5f-0a2e7a01d5c6-1.webp",
       "assets/products/11b624d1-04f6-473a-9b5f-0a2e7a01d5c6-2.webp",
@@ -121,7 +123,8 @@
     "name": "Square bubble triket tray",
     "category": "Trinket Trays",
     "price": "120",
-    "description": "",
+    "bulkPrice": "89",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/7476f74c-79cb-4825-960c-97518e7cce47-1.webp",
       "assets/products/7476f74c-79cb-4825-960c-97518e7cce47-2.webp"
@@ -134,8 +137,9 @@
     "id": "a3a7730b-8e15-49cd-a559-6ab332d14069",
     "name": "Lotus candle holder",
     "category": "Trinket Trays",
-    "price": "80",
-    "description": "",
+    "price": "110",
+    "bulkPrice": "89",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/a3a7730b-8e15-49cd-a559-6ab332d14069-1.webp",
       "assets/products/a3a7730b-8e15-49cd-a559-6ab332d14069-2.webp",
@@ -149,7 +153,8 @@
     "id": "d9c30230-126d-4ee5-b169-7566b6a9862b",
     "name": "Candle holder",
     "category": "Return Gifts",
-    "price": "70",
+    "price": "79",
+    "bulkPrice": "65",
     "description": "",
     "images": [
       "assets/products/d9c30230-126d-4ee5-b169-7566b6a9862b-1.webp",
@@ -234,7 +239,8 @@
     "name": "Bubble Tray",
     "category": "Trinket Trays",
     "price": "150",
-    "description": "",
+    "bulkPrice": "130",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/ae861df8-5a5e-4afc-8206-198f874167a2-1.webp",
       "assets/products/ae861df8-5a5e-4afc-8206-198f874167a2-2.webp"
@@ -248,7 +254,8 @@
     "name": "Oval Tray",
     "category": "Trinket Trays",
     "price": "140",
-    "description": "",
+    "bulkPrice": "120",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/472cbee8-b3b7-407b-ba39-861e70aa7ed1-1.webp"
     ],
@@ -261,7 +268,8 @@
     "name": "Shell Tray",
     "category": "Trinket Trays",
     "price": "140",
-    "description": "",
+    "bulkPrice": "120",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/04b76c0c-a59b-435f-bca7-401ec4e0ebae-1.webp",
       "assets/products/04b76c0c-a59b-435f-bca7-401ec4e0ebae-2.webp"
@@ -270,26 +278,14 @@
     "featured": false,
     "updatedAt": "2026-12-12T10:51:21.401Z"
   },
-  {
-    "id": "c86d7934-01b7-4c6b-8042-a9c2b48f3260",
-    "name": "Heart Tray",
-    "category": "Trinket Trays",
-    "price": "100",
-    "description": "",
-    "images": [
-      "assets/products/c86d7934-01b7-4c6b-8042-a9c2b48f3260-1.webp",
-      "assets/products/c86d7934-01b7-4c6b-8042-a9c2b48f3260-2.webp"
-    ],
-    "image": "assets/products/c86d7934-01b7-4c6b-8042-a9c2b48f3260-1.webp",
-    "featured": false,
-    "updatedAt": "2026-12-12T10:50:43.123Z"
-  },
+  
   {
     "id": "99bd62ce-2d7d-4c93-b939-10a89fb65b47",
     "name": "Flower Vase",
     "category": "Trinket Trays",
-    "price": "120",
-    "description": "",
+    "price": "160",
+    "bulkPrice": "140",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/99bd62ce-2d7d-4c93-b939-10a89fb65b47-1.webp",
       "assets/products/99bd62ce-2d7d-4c93-b939-10a89fb65b47-2.webp"
@@ -303,7 +299,8 @@
     "name": "Oval line Trinket Tray",
     "category": "Trinket Trays",
     "price": "140",
-    "description": "",
+    "bulkPrice": "120",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/c5d6b81c-feec-4eec-b94b-1e048a978f7d-1.webp",
       "assets/products/c5d6b81c-feec-4eec-b94b-1e048a978f7d-2.webp"
@@ -316,8 +313,9 @@
     "id": "0cd2c513-fdbf-44f6-883c-a8bedb7aeaaa",
     "name": "Coaster Tray",
     "category": "Trinket Trays",
-    "price": "60",
-    "description": "",
+    "price": "99",
+    "bulkPrice": "79",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/0cd2c513-fdbf-44f6-883c-a8bedb7aeaaa-1.webp"
     ],
@@ -331,7 +329,7 @@
     "category": "Trinket Trays",
     "price": "99",
     "bulkPrice": "79",
-    "description": "",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/ceccf38e-c4a3-4042-a814-73695eedeee3-1.webp"
     ],
@@ -344,7 +342,8 @@
     "name": "Big Round Tray",
     "category": "Trinket Trays",
     "price": "220",
-    "description": "",
+    "bulkPrice": "190",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/c02a2580-31e2-4758-8d49-f105c414bb08-1.webp",
       "assets/products/c02a2580-31e2-4758-8d49-f105c414bb08-2.webp",
