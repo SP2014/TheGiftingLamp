@@ -329,14 +329,15 @@
     "id": "ceccf38e-c4a3-4042-a814-73695eedeee3",
     "name": "Coaster Tray",
     "category": "Trinket Trays",
-    "price": "60",
+    "price": "99",
+    "bulkPrice": "79",
     "description": "",
     "images": [
       "assets/products/ceccf38e-c4a3-4042-a814-73695eedeee3-1.webp"
     ],
     "image": "assets/products/ceccf38e-c4a3-4042-a814-73695eedeee3-1.webp",
     "featured": false,
-    "updatedAt": "2026-12-14T17:07:44.441Z"
+    "updatedAt": "2026-12-16T14:00:39.551Z"
   },
   {
     "id": "c02a2580-31e2-4758-8d49-f105c414bb08",
@@ -357,15 +358,16 @@
     "id": "2cd24a0d-4f51-4196-8d0d-19ff1b59a567",
     "name": "Heart Tray",
     "category": "Trinket Trays",
-    "price": "80",
-    "description": "",
+    "price": "99",
+    "bulkPrice": "79",
+    "description": "Bulk price applicable for MOQ 10",
     "images": [
       "assets/products/2cd24a0d-4f51-4196-8d0d-19ff1b59a567-1.webp",
       "assets/products/2cd24a0d-4f51-4196-8d0d-19ff1b59a567-2.webp"
     ],
     "image": "assets/products/2cd24a0d-4f51-4196-8d0d-19ff1b59a567-1.webp",
     "featured": false,
-    "updatedAt": "2026-12-14T17:09:40.613Z"
+    "updatedAt": "2026-12-16T14:13:41.500Z"
   },
   {
     "id": "73481bcc-2067-410f-b1e4-3e5350769847",
