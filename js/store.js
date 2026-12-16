@@ -3,7 +3,7 @@ const icons={'Gift Sets':'🎁','DIY Kits':'🎨','Custom Sets':'💝','Trinket 
 const PAGE_SIZE=8;const $=s=>document.querySelector(s);let products=[];let currentFilter='All';let currentPage=1;
 function setLoading(loading){document.querySelectorAll('#catalogue-loading').forEach(node=>node.hidden=!loading)}
 async function loadProducts(){setLoading(true);try{const r=await fetch('data/products.json',{cache:'reload'});if(r.ok){const d=await r.json();products=Array.isArray(d)?d:[]}}catch(e){console.warn('Could not load catalogue',e)}render();setLoading(false)}
-function collectionCard(c){const match=c==='Best Sellers'?products.find(p=>p.featured&&((p.images&&p.images[0])||p.image)):products.find(p=>p.category===c&&((p.images&&p.images[0])||p.image));const cover=match?.images?.[0]||match?.image;return `<a class="collection-card" href="products.html?category=${encodeURIComponent(c)}">${cover?`<img class="collection-bg" src="${escapeHtml(cover)}" alt="" loading="lazy" decoding="async">`:''}<span class="collection-icon">${icons[c]||'✿'}</span><div><h3>${escapeHtml(c)}</h3><span>EXPLORE COLLECTION</span></div><b class="go">↗</b></a>`}
+function collectionCard(c){const match=c==='Best Sellers'?products.find(p=>p.featured&&((p.images&&p.images[0])||p.image)):products.find(p=>p.category===c&&((p.images&&p.images[0])||p.image));const cover=match?.images?.[0]||match?.image;const status=match?'EXPLORE COLLECTION':'COMING SOON';return `<a class="collection-card${match?'':' collection-card-coming-soon'}" href="products.html?category=${encodeURIComponent(c)}" aria-label="${escapeHtml(c)}${match?' collection':' — coming soon'}">${cover?`<img class="collection-bg" src="${escapeHtml(cover)}" alt="" loading="lazy" decoding="async">`:''}<span class="collection-icon" aria-hidden="true">${icons[c]||'✿'}</span><div><h3>${escapeHtml(c)}</h3><span>${status}</span></div>${match?'<b class="go" aria-hidden="true">↗</b>':'<b class="go collection-soon-mark" aria-hidden="true">✦</b>'}</a>`}
 function productCard(p){
   const photos=Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]);
   const cover=photos[0];
@@ -23,7 +23,7 @@ function render(){
   if(cg)cg.innerHTML=CATEGORIES.map(collectionCard).join('');
   const featuredGrid=$('#featured-grid');
   if(featuredGrid){
-    const featured=products.filter(p=>p.featured||p.category==='Best Sellers');
+    const featured=products.filter(p=>p.featured||p.category==='Best Sellers').slice(0,4);
     featuredGrid.innerHTML=featured.length?featured.map(productCard).join(''):'<div class="empty-state">Our favourite finds are being wrapped up. Check back soon! ✿</div>';
   }
   const filters=$('#filters');
@@ -40,7 +40,7 @@ function render(){
 function renderAll(filter,page=1){
   const grid=$('#all-grid');
   if(!grid)return;
-  const list=filter==='All'?products:products.filter(p=>p.category===filter);
+  const list=filter==='All'?products:filter==='Best Sellers'?products.filter(p=>p.featured):products.filter(p=>p.category===filter);
   const start=(page-1)*PAGE_SIZE;const visible=list.slice(start,start+PAGE_SIZE);
   if(filter==='All'){
     grid.classList.add('all-products-categorized');
@@ -50,7 +50,7 @@ function renderAll(filter,page=1){
     grid.innerHTML=sections+extra||'<div class="empty-state">Nothing in the collection just yet. Lovely things are on the way! ✿</div>';
   } else {
     grid.classList.remove('all-products-categorized');
-    grid.innerHTML=visible.length?visible.map(productCard).join(''):'<div class="empty-state">Nothing in this collection just yet. Lovely things are on the way! ✿</div>';
+    grid.innerHTML=visible.length?visible.map(productCard).join(''):`<div class="empty-state coming-soon-state"><strong>${escapeHtml(filter)}</strong><br>Coming soon — lovely things are on the way! ✿</div>`;
   }
   renderPagination(list.length,page);
 }
