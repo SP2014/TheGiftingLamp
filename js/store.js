@@ -1,6 +1,14 @@
 const CATEGORIES=['Gift Sets','DIY Kits','Custom Sets','Trinket Trays','Best Sellers','Birthday Gifts','Return Gifts','Personalized Gifts'];
 const icons={'Gift Sets':'🎁','DIY Kits':'🎨','Custom Sets':'💝','Trinket Trays':'🌼','Best Sellers':'⭐','Birthday Gifts':'🎂','Return Gifts':'🎀','Personalized Gifts':'💌'};
-const PAGE_SIZE=8;const $=s=>document.querySelector(s);let products=[];let currentFilter='All';let currentPage=1;
+const PAGE_SIZE=8;const CART_KEY='gifting-lamp-cart';const $=s=>document.querySelector(s);let products=[];let currentFilter='All';let currentPage=1;
+function getCart(){try{const value=JSON.parse(localStorage.getItem(CART_KEY)||'[]');return Array.isArray(value)?value:[]}catch{return[]}}
+function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));renderCart()}
+function cartPrice(value){const number=Number(String(value||'').replace(/[^0-9.]/g,''));return Number.isFinite(number)?number:0}
+function cartMoney(value){return value?`Rs ${value.toLocaleString('en-IN')}`:'Price on request'}
+function addToCart(id){const product=products.find(item=>String(item.id||item.name)===String(id));if(!product)return;const cart=getCart();const existing=cart.find(item=>item.id===String(id));if(existing)existing.quantity+=1;else cart.push({id:String(id),name:product.name,price:product.price,image:(product.images&&product.images[0])||product.image||'',quantity:1});saveCart(cart);document.querySelector('.cart-drawer')?.classList.add('is-open');document.querySelector('.cart-overlay')?.classList.add('is-visible')}
+function updateCart(id,change){const cart=getCart().map(item=>item.id===id?{...item,quantity:item.quantity+change}:item).filter(item=>item.quantity>0);saveCart(cart)}
+function renderCart(){const cart=getCart();const count=cart.reduce((sum,item)=>sum+item.quantity,0);const total=cart.reduce((sum,item)=>sum+cartPrice(item.price)*item.quantity,0);const badge=document.querySelector('.cart-count');if(badge){badge.textContent=count;badge.hidden=!count}const list=document.querySelector('.cart-items');if(!list)return;list.innerHTML=cart.length?cart.map(item=>`<div class="cart-item"><div class="cart-item-image">${item.image?`<img src="${escapeHtml(item.image)}" alt="">`:'✿'}</div><div class="cart-item-copy"><strong>${escapeHtml(item.name)}</strong><span>${cartMoney(cartPrice(item.price))}</span><div class="cart-item-controls"><button type="button" data-cart-minus="${escapeHtml(item.id)}" aria-label="Remove one ${escapeHtml(item.name)}">−</button><span>${item.quantity}</span><button type="button" data-cart-plus="${escapeHtml(item.id)}" aria-label="Add one ${escapeHtml(item.name)}">+</button></div></div><strong class="cart-item-total">${cartMoney(cartPrice(item.price)*item.quantity)}</strong></div>`).join(''):'<p class="cart-empty">Your cart is waiting for a little lovely thing. ✿</p>';const subtotal=document.querySelector('.cart-subtotal-value');if(subtotal)subtotal.textContent=cartMoney(total)}
+function initCart(){const header=document.querySelector('.site-header');if(!header||document.querySelector('.cart-toggle'))return;header.insertAdjacentHTML('beforeend','<button class="cart-toggle" type="button" aria-label="Open shopping cart" aria-controls="cart-drawer">Cart <span class="cart-count" hidden>0</span></button>');document.body.insertAdjacentHTML('beforeend','<div class="cart-overlay" data-cart-close></div><aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart"><div class="cart-head"><div><span class="eyebrow">YOUR LITTLE BAG</span><h2>Your cart</h2></div><button class="cart-close" type="button" data-cart-close aria-label="Close shopping cart">×</button></div><div class="cart-items"></div><div class="cart-foot"><div><span>Subtotal</span><strong class="cart-subtotal-value">Rs 0</strong></div><button class="button button-dark cart-checkout" type="button" disabled>Checkout coming soon</button><small>We’ll add secure checkout here next.</small></div></aside>');renderCart()}
 function setLoading(loading){document.querySelectorAll('#catalogue-loading').forEach(node=>node.hidden=!loading)}
 async function loadProducts(){setLoading(true);try{const r=await fetch('data/products.json',{cache:'reload'});if(r.ok){const d=await r.json();products=Array.isArray(d)?d:[]}}catch(e){console.warn('Could not load catalogue',e)}render();setLoading(false)}
 function collectionCard(c){const match=c==='Best Sellers'?products.find(p=>p.featured&&((p.images&&p.images[0])||p.image)):products.find(p=>p.category===c&&((p.images&&p.images[0])||p.image));const cover=match?.images?.[0]||match?.image;const status=match?'EXPLORE COLLECTION':'COMING SOON';return `<a class="collection-card${match?'':' collection-card-coming-soon'}" href="products.html?category=${encodeURIComponent(c)}" aria-label="${escapeHtml(c)}${match?' collection':' — coming soon'}">${cover?`<img class="collection-bg" src="${escapeHtml(cover)}" alt="" loading="lazy" decoding="async">`:''}<span class="collection-icon" aria-hidden="true">${icons[c]||'✿'}</span><div><h3>${escapeHtml(c)}</h3><span>${status}</span></div>${match?'<b class="go" aria-hidden="true">↗</b>':'<b class="go collection-soon-mark" aria-hidden="true">✦</b>'}</a>`}
@@ -15,7 +23,7 @@ function productCard(p){
       <span class="product-tag">${escapeHtml(p.category||'A little lovely')}</span>
       ${photos.length>1?`<span class="photo-count">${photos.length} PHOTOS ↗</span>`:''}
     </a>
-    <div class="product-info"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||'Thoughtfully made, just for you.')}</p><div class="product-meta"><span>${p.price?escapeHtml(formatRegularPrice(p.price)):'Made with love'}</span>${p.featured?'<span class="price">✦ LOVED</span>':''}</div></div>
+    <div class="product-info"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||'Thoughtfully made, just for you.')}</p><div class="product-meta"><span>${p.price?escapeHtml(formatRegularPrice(p.price)):'Made with love'}</span>${p.featured?'<span class="price">✦ LOVED</span>':''}</div><button class="add-to-cart" type="button" data-add-to-cart="${escapeHtml(p.id||p.name)}">Add to cart <span>＋</span></button></div>
   </article>`
 }
 function render(){
@@ -58,6 +66,15 @@ function renderPagination(total,page){const pagination=$('#pagination');if(!pagi
 function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function formatRegularPrice(value){const text=String(value||'').trim();return text&&!/(₹|\brs\.?\b)/i.test(text)?`${text} Rs`:text}
 $('#year').textContent=new Date().getFullYear();document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.site-header').classList.toggle('nav-open'));
+initCart();
+document.addEventListener('click',event=>{
+  const add=event.target.closest('[data-add-to-cart]');
+  if(add){event.preventDefault();addToCart(add.dataset.addToCart);return}
+  const plus=event.target.closest('[data-cart-plus]');if(plus){updateCart(plus.dataset.cartPlus,1);return}
+  const minus=event.target.closest('[data-cart-minus]');if(minus){updateCart(minus.dataset.cartMinus,-1);return}
+  if(event.target.closest('.cart-toggle')){document.querySelector('.cart-drawer')?.classList.add('is-open');document.querySelector('.cart-overlay')?.classList.add('is-visible');return}
+  if(event.target.closest('[data-cart-close]')){document.querySelector('.cart-drawer')?.classList.remove('is-open');document.querySelector('.cart-overlay')?.classList.remove('is-visible')}
+});
 loadProducts();
 
 // Product detail gallery controls.
@@ -99,7 +116,7 @@ async function renderProductDetail(){
   </div>`:'<div class="detail-no-photo">✿ Photo coming soon</div>';
   root.innerHTML=`<div class="product-detail-layout">
     <div class="detail-visual">${gallery}${photos.length>1?`<p class="detail-photo-hint">Swipe to explore all ${photos.length} photos</p>`:''}</div>
-    <div class="detail-copy"><a class="back-link" href="products.html">← Back to collection</a><span class="eyebrow">${escapeHtml(product.category||'A little lovely')}</span><h1>${escapeHtml(product.name)}</h1>${product.featured?'<span class="detail-featured">✦ CUSTOMER FAVOURITE</span>':''}<div class="detail-price">${product.price?escapeHtml(product.price):'Made with love'}</div><p class="detail-description">${escapeHtml(product.description||'Thoughtfully made, just for you.')}</p><div class="detail-note">A thoughtful little something, made to bring a smile. ♡</div><a class="button detail-back-button" href="products.html">Explore more gifts ↗</a></div>
+    <div class="detail-copy"><a class="back-link" href="products.html">← Back to collection</a><span class="eyebrow">${escapeHtml(product.category||'A little lovely')}</span><h1>${escapeHtml(product.name)}</h1>${product.featured?'<span class="detail-featured">✦ CUSTOMER FAVOURITE</span>':''}<div class="detail-price">${product.price?escapeHtml(product.price):'Made with love'}</div><p class="detail-description">${escapeHtml(product.description||'Thoughtfully made, just for you.')}</p><div class="detail-note">A thoughtful little something, made to bring a smile. ♡</div><button class="button button-dark detail-add-to-cart" type="button" data-add-to-cart="${escapeHtml(product.id||product.name)}">Add to cart <span>＋</span></button><a class="button detail-back-button" href="products.html">Explore more gifts ↗</a></div>
   </div>`;
   document.title=`${product.name} | The Gifting Lamp`;
 }
