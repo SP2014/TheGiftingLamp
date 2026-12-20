@@ -278,14 +278,12 @@
     "featured": false,
     "updatedAt": "2026-12-12T10:51:21.401Z"
   },
-  
   {
     "id": "99bd62ce-2d7d-4c93-b939-10a89fb65b47",
     "name": "Flower Vase",
     "category": "Trinket Trays",
-    "price": "160",
-    "bulkPrice": "140",
-    "description": "Bulk price applicable for MOQ 10",
+    "price": "120",
+    "description": "",
     "images": [
       "assets/products/99bd62ce-2d7d-4c93-b939-10a89fb65b47-1.webp",
       "assets/products/99bd62ce-2d7d-4c93-b939-10a89fb65b47-2.webp"
@@ -299,8 +297,7 @@
     "name": "Oval line Trinket Tray",
     "category": "Trinket Trays",
     "price": "140",
-    "bulkPrice": "120",
-    "description": "Bulk price applicable for MOQ 10",
+    "description": "",
     "images": [
       "assets/products/c5d6b81c-feec-4eec-b94b-1e048a978f7d-1.webp",
       "assets/products/c5d6b81c-feec-4eec-b94b-1e048a978f7d-2.webp"
@@ -313,9 +310,8 @@
     "id": "0cd2c513-fdbf-44f6-883c-a8bedb7aeaaa",
     "name": "Coaster Tray",
     "category": "Trinket Trays",
-    "price": "99",
-    "bulkPrice": "79",
-    "description": "Bulk price applicable for MOQ 10",
+    "price": "60",
+    "description": "",
     "images": [
       "assets/products/0cd2c513-fdbf-44f6-883c-a8bedb7aeaaa-1.webp"
     ],
@@ -329,7 +325,7 @@
     "category": "Trinket Trays",
     "price": "99",
     "bulkPrice": "79",
-    "description": "Bulk price applicable for MOQ 10",
+    "description": "",
     "images": [
       "assets/products/ceccf38e-c4a3-4042-a814-73695eedeee3-1.webp"
     ],
@@ -342,8 +338,7 @@
     "name": "Big Round Tray",
     "category": "Trinket Trays",
     "price": "220",
-    "bulkPrice": "190",
-    "description": "Bulk price applicable for MOQ 10",
+    "description": "",
     "images": [
       "assets/products/c02a2580-31e2-4758-8d49-f105c414bb08-1.webp",
       "assets/products/c02a2580-31e2-4758-8d49-f105c414bb08-2.webp",
@@ -366,7 +361,7 @@
     ],
     "image": "assets/products/2cd24a0d-4f51-4196-8d0d-19ff1b59a567-1.webp",
     "featured": false,
-    "updatedAt": "2026-12-16T14:13:41.500Z"
+    "updatedAt": "2026-12-16T14:20:06.447Z"
   },
   {
     "id": "73481bcc-2067-410f-b1e4-3e5350769847",
@@ -410,14 +405,14 @@
       "assets/products/c3a420eb-7775-490c-8a1f-4bf7748a6296-3.webp"
     ],
     "image": "assets/products/c3a420eb-7775-490c-8a1f-4bf7748a6296-1.webp",
-    "featured": true,
+    "featured": false,
     "updatedAt": "2026-12-14T17:26:35.163Z"
   },
   {
     "id": "f0d87951-dcd2-4ad4-ace9-d027a0a4dffe",
     "name": "Trinket Set 1",
     "category": "Gift Sets",
-    "price": "599",
+    "price": "499",
     "description": "",
     "images": [
       "assets/products/f0d87951-dcd2-4ad4-ace9-d027a0a4dffe-1.webp",
@@ -468,5 +463,93 @@
     "image": "assets/products/3382c8f6-2128-4aa7-9a76-f66b816b848c-1.webp",
     "featured": true,
     "updatedAt": "2026-12-14T17:38:37.734Z"
+  },
+  {
+    "id": "c145145c-f873-45d2-9906-cc292ea9e8cf",
+    "name": "Bean Tray",
+    "category": "Trinket Trays",
+    "price": "150",
+    "bulkPrice": "130",
+    "description": "Bulk price applicable for MOQ 10",
+    "images": [
+      "assets/products/c145145c-f873-45d2-9906-cc292ea9e8cf-1.webp"
+    ],
+    "image": "assets/products/c145145c-f873-45d2-9906-cc292ea9e8cf-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-20T13:57:33.253Z"
+  },
+  {
+    "id": "3ba46257-8439-4b47-aaa6-b05e7fc64eb9",
+    "name": "Star Jewellery Tray",
+    "category": "Trinket Trays",
+    "price": "150",
+    "bulkPrice": "130",
+    "description": "Bulk price applicable for MOQ 10",
+    "images": [
+      "assets/products/3ba46257-8439-4b47-aaa6-b05e7fc64eb9-1.webp"
+    ],
+    "image": "assets/products/3ba46257-8439-4b47-aaa6-b05e7fc64eb9-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-18T17:46:40.174Z"
+  },
+  {
+    "id": "5bc49868-ed30-4d93-ba5c-bd4bf1bfc510",
+    "name": "Clound bubble tray",
+    "category": "Trinket Trays",
+    "price": "150",
+    "bulkPrice": "130",
+    "description": "Bulk price applicable for MOQ 10",
+    "images": [
+      "assets/products/5bc49868-ed30-4d93-ba5c-bd4bf1bfc510-1.webp"
+    ],
+    "image": "assets/products/5bc49868-ed30-4d93-ba5c-bd4bf1bfc510-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-18T17:45:52.490Z"
+  },
+  {
+    "id": "e92bbce4-f047-45d1-9228-4d71931f20c7",
+    "name": "Jewellery tray",
+    "category": "Trinket Trays",
+    "price": "250",
+    "bulkPrice": "220",
+    "description": "Bulk price applicable for MOQ 5",
+    "images": [
+      "assets/products/e92bbce4-f047-45d1-9228-4d71931f20c7-1.webp",
+      "assets/products/e92bbce4-f047-45d1-9228-4d71931f20c7-2.webp"
+    ],
+    "image": "assets/products/e92bbce4-f047-45d1-9228-4d71931f20c7-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-18T17:44:41.496Z"
+  },
+  {
+    "id": "7fcf2a61-ab5c-4d59-b8cc-25821ac91ee1",
+    "name": "Round bubble jewellery tray",
+    "category": "Trinket Trays",
+    "price": "159",
+    "bulkPrice": "120",
+    "description": "Bulk price applicable for MOQ 10",
+    "images": [
+      "assets/products/7fcf2a61-ab5c-4d59-b8cc-25821ac91ee1-1.webp",
+      "assets/products/7fcf2a61-ab5c-4d59-b8cc-25821ac91ee1-2.webp",
+      "assets/products/7fcf2a61-ab5c-4d59-b8cc-25821ac91ee1-3.webp"
+    ],
+    "image": "assets/products/7fcf2a61-ab5c-4d59-b8cc-25821ac91ee1-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-18T17:42:29.753Z"
+  },
+  {
+    "id": "3f9c845e-ca5c-4498-87b1-4d14b93b8d6a",
+    "name": "Sweet Home gift set",
+    "category": "Gift Sets",
+    "price": "799",
+    "bulkPrice": "",
+    "description": "",
+    "images": [
+      "assets/products/3f9c845e-ca5c-4498-87b1-4d14b93b8d6a-1.webp",
+      "assets/products/3f9c845e-ca5c-4498-87b1-4d14b93b8d6a-2.webp"
+    ],
+    "image": "assets/products/3f9c845e-ca5c-4498-87b1-4d14b93b8d6a-1.webp",
+    "featured": false,
+    "updatedAt": "2026-12-18T17:40:53.913Z"
   }
 ]
